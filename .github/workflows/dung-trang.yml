@@ -28,8 +28,9 @@ jobs:
       - name: Đóng dấu tên miền lên ảnh bài viết
         if: steps.ghep.outputs.co == '1'
         run: |
-          python3 -m pip install --quiet pillow
-          python3 -I cong-cu/dong-dau.py _site "${{ steps.ghep.outputs.host }}" assets/bai-viet
+          python3 -m venv "$RUNNER_TEMP/venv"
+          "$RUNNER_TEMP/venv/bin/python" -m pip install Pillow
+          "$RUNNER_TEMP/venv/bin/python" -I cong-cu/dong-dau.py _site "${{ steps.ghep.outputs.host }}" assets/bai-viet
       - uses: actions/configure-pages@v5
         if: steps.ghep.outputs.co == '1'
       - uses: actions/upload-pages-artifact@v3
